@@ -3,42 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>이의진</title>
+<title>이의진 먹이주기 게임</title>
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #ffeef5;
-    font-family: "맑은 고딕", sans-serif;
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:#fff0f5;
 }
 
-.container {
-    text-align: center;
+h1{
+    color:#ff5c8a;
 }
 
-.pig {
-    font-size: 180px;
-    line-height: 1;
+#speech{
+    width:220px;
+    margin:0 auto 15px;
+    padding:10px;
+    background:white;
+    border:2px solid #ff5c8a;
+    border-radius:15px;
+    font-size:24px;
+    font-weight:bold;
 }
 
-.name {
-    margin-top: 20px;
-    font-size: 48px;
-    font-weight: bold;
-    color: #ff5c8a;
+#pig-area{
+    width:300px;
+    height:300px;
+    margin:0 auto;
+    border:5px dashed #ff5c8a;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+}
+
+#pig{
+    font-size:120px;
+    transition:all 0.3s ease;
+}
+
+.name{
+    margin-top:10px;
+    font-size:36px;
+    font-weight:bold;
+}
+
+.weight{
+    margin-top:10px;
+    font-size:28px;
+    color:#333;
+}
+
+.foods{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.food{
+    font-size:60px;
+    cursor:grab;
 }
 </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="pig">🐷</div>
-    <div class="name">이의진</div>
+<h1>🐷 이의진 먹이주기 게임</h1>
+
+<div id="speech">배고파!</div>
+
+<div id="pig-area">
+    <div id="pig">🐷</div>
 </div>
+
+<div class="name">이의진</div>
+
+<div class="weight">
+    몸무게: <span id="weight">100</span>kg
+</div>
+
+<div class="foods">
+    <div class="food" draggable="true">🍕</div>
+    <div class="food" draggable="true">🍗</div>
+    <div class="food" draggable="true">🍔</div>
+    <div class="food" draggable="true">🥪</div>
+    <div class="food" draggable="true">🍜</div>
+    <div class="food" draggable="true">🥡</div>
+</div>
+
+<script>
+let weight = 100;
+let size = 120;
+
+const pigArea = document.getElementById("pig-area");
+
+document.querySelectorAll(".food").forEach(food => {
+    food.addEventListener("dragstart", () => {});
+});
+
+pigArea.addEventListener("dragover", e => {
+    e.preventDefault();
+});
+
+pigArea.addEventListener("drop", e => {
+    e.preventDefault();
+
+    weight += 10;
+    size += 10;
+
+    document.getElementById("weight").textContent = weight;
+    document.getElementById("pig").style.fontSize = size + "px";
+
+    const speech = document.getElementById("speech");
+    speech.textContent = "꿀꿀!";
+
+    setTimeout(() => {
+        speech.textContent = "더 줘!";
+    }, 1200);
+});
+</script>
 
 </body>
 </html>
